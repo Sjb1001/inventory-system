@@ -1,0 +1,70 @@
+<h3 class="mt-5 mb-3">Inventory List</h3>
+<div class="row mb-3">
+  <div class="col-md-6">
+    <input
+      class="form-control"
+      type="text"
+      placeholder="Search by name..."
+      [(ngModel)]="searchQuery"
+      (input)="applyFilter()"
+    />
+  </div>
+  <div class="col-md-3">
+    <select class="form-control" [(ngModel)]="selectedCategory" (change)="applyFilter()">
+      <option value="">All Categories</option>
+      <option value="food">Food</option>
+      <option value="beverages">Beverages</option>
+      <option value="electronics">Electronics</option>
+      <option value="clothing">Clothing</option>
+    </select>
+  </div>
+
+  <div class="col-md-3">
+    <button class="btn btn-outline-secondary w-100" (click)="clearFilter()">Clear Filter</button>
+  </div>
+</div>
+
+<table class="table" *ngIf="filteredItems.length > 0; else noItems">
+  <thead>
+    <tr>
+      <th>Image</th>
+      <th>Item ID</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Description</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Expiration Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of filteredItems">
+      <td>
+        <img
+            [src]="item.imageUrl"
+            [alt]="item.name"
+            class="item-image">
+      </td>
+      <td>{{ item.id }}</td>
+      <td>{{ item.name }}</td>
+      <td>{{ item.category }}</td>
+      <td>{{ item.description }}</td>
+      <td>₱{{ item.price | number:'1.2-2' }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.expirationDate | date }}</td>
+      <td>
+        <button class="btn btn-sm btn-secondary mx-1" [routerLink]="['/edit', item.id]">Edit</button>
+        <button class="btn btn-sm btn-danger mx-1" (click)="deleteItem(item.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<button class="btn btn-secondary mb-3 mx-2" type="button" routerLink="/form">
+    Add New Item
+  </button>
+
+<ng-template #noItems>
+  <p>No items found.</p>
+</ng-template>

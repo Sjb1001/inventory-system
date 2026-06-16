@@ -14,16 +14,16 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'inventory_system'`, () => {
+  it(`should have as title 'inventory-system'`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('inventory_system');
+    expect(app.title).toEqual('inventory-system');
   });
 
   it('should render title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('inventory_system app is running!');
+    expect(compiled.querySelector('.content span')?.textContent).toContain('inventory-system app is running!');
   });
 });

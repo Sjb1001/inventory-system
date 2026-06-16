@@ -1,0 +1,188 @@
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-4">
+
+          <h2 class="text-center text-primary mb-4">
+            {{ isEditMode ? 'Edit Item' : 'Add New Item' }}
+          </h2>
+
+          <form [formGroup]="inventoryForm" (ngSubmit)="onSubmit()">
+
+            <!-- Item Name & Category -->
+            <div class="row mb-3">
+
+              <div class="col-md-6">
+                <label class="form-label">Item Name</label>
+                <input
+                  class="form-control"
+                  type="text"
+                  formControlName="name">
+
+                <small
+                  class="text-danger"
+                  *ngIf="inventoryForm.get('name')?.invalid && inventoryForm.get('name')?.touched">
+                  Item Name is required.
+                </small>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Category</label>
+
+                <select
+                  class="form-select"
+                  formControlName="category">
+
+                  <option value="">Select a category</option>
+                  <option value="food">Main Course</option>
+                  <option value="beverages">Beverages</option>
+                  <option value="electronics">Desserts</option>
+                  <option value="clothing">Appetizer</option>
+
+                </select>
+
+                <small
+                  class="text-danger"
+                  *ngIf="inventoryForm.get('category')?.invalid && inventoryForm.get('category')?.touched">
+                  Category is required.
+                </small>
+              </div>
+
+            </div>
+
+            <div class="row mb-3">
+
+              <div class="col-md-6">
+                <label class="form-label">Item ID</label>
+                <input
+                  class="form-control"
+                  type="text"
+                  formControlName="id">
+
+                <small
+                  class="text-danger"
+                  *ngIf="inventoryForm.get('id')?.invalid && inventoryForm.get('id')?.touched">
+                  Item ID is required.
+                </small>
+              </div>
+              </div>
+
+
+            <!-- Description -->
+            <div class="mb-3">
+
+              <label class="form-label">Description</label>
+
+              <textarea
+                class="form-control"
+                formControlName="description"
+                rows="4"></textarea>
+
+              <small
+                class="text-danger"
+                *ngIf="inventoryForm.get('description')?.invalid && inventoryForm.get('description')?.touched">
+                Description is required.
+              </small>
+
+            </div>
+
+            <!-- Image URL -->
+            <div class="mb-3">
+
+              <label class="form-label">Image URL</label>
+
+              <input
+                class="form-control"
+                type="text"
+                formControlName="imageUrl">
+
+              <small
+                class="text-danger"
+                *ngIf="inventoryForm.get('imageUrl')?.invalid && inventoryForm.get('imageUrl')?.touched">
+                Image URL is required.
+              </small>
+
+            </div>
+
+            <!-- Price, Quantity, Expiration -->
+            <div class="row mb-3">
+
+              <div class="col-md-4">
+                <label class="form-label">Price</label>
+
+                <input
+                  class="form-control"
+                  type="number"
+                  formControlName="price">
+
+                <small
+                  class="text-danger"
+                  *ngIf="inventoryForm.get('price')?.invalid && inventoryForm.get('price')?.touched">
+                  Valid price is required.
+                </small>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Quantity</label>
+
+                <input
+                  class="form-control"
+                  type="number"
+                  formControlName="quantity">
+
+                <small
+                  class="text-danger"
+                  *ngIf="inventoryForm.get('quantity')?.invalid && inventoryForm.get('quantity')?.touched">
+                  Valid quantity is required.
+                </small>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Expiration Date</label>
+
+                <input
+                  class="form-control"
+                  type="date"
+                  formControlName="expirationDate">
+
+                <small
+                  class="text-danger"
+                  *ngIf="inventoryForm.get('expirationDate')?.invalid && inventoryForm.get('expirationDate')?.touched">
+                  Expiration Date is required.
+                </small>
+              </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                class="btn btn-primary"
+                type="submit"
+                [disabled]="!inventoryForm.valid">
+
+                {{ isEditMode ? 'Update Item' : 'Add Item' }}
+              </button>
+
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                routerLink="/list">
+
+                Inventory List
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+.container {
+  min-height: 100vh;
+}
+
+.card {
+  border-radius: 20px;
+}
+
+.card-body {
+  background: #ffffff;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #495057;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 10px rgba(13, 110, 253, 0.2);
+  border-color: #0d6efd;
+}
+
+textarea {
+  resize: none;
+}
+
+.btn {
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: 600;
+}
+
+.shadow-lg {
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.12) !important;
+}
